@@ -22,7 +22,7 @@ We completely determine the alphabet threshold for positive asymptotic rate for 
 
 2. **Exact Sizes at Short Blocklengths (Theorem 1.2).** For all integers $k \ge 2$ and $q \ge 1$,
 
-   $$M_{k,k+1}(q) = \max\left\{q, \left\lfloor \frac{(k+1)(q-1)}{k} \right\rfloor\right\},$$
+   $$M_{k,k+1}(q) = \max\left\lbrace q, \left\lfloor \frac{(k+1)(q-1)}{k} \right\rfloor \right\rbrace,$$
 
    and for $k \ge 3$, $M_{k,k+2}(q) = M_{k,k+1}(q)$.
 
