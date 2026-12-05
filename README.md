@@ -16,7 +16,7 @@ We completely determine the alphabet threshold for positive asymptotic rate for 
 
    $$R_k(q) > 0 \iff q \ge k^2 - \lfloor k/2 \rfloor.$$
 
-   - Confirms the conjectured Plotkin-type barrier unconditionally throughout $q \le k^2 - \lfloor k/2 \rfloor - 1$ (without linearity or minimum-distance assumptions).
+   - Proves the zero-rate converse for all $q \le k^2 - \lfloor k/2 \rfloor - 1$ (without linearity or minimum-distance assumptions).
    - Shows that the sufficient alphabet size $q \ge k^2 - \lceil k/2 \rceil + 1$ of Blackburn, Etzion, and Ng is exact for odd $k$, and lowers it by one to $q = k^2 - k/2$ for even $k$.
    - Settles the benchmark case $k = 3$: $R_3(8) > 0$ and $R_3(7) = 0$.
 
