@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{cite}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{question}{Question}[section]
+
+\title{The Positive-Rate Threshold for Traceability Codes}
+\author{}% Add authors and affiliations here.
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Traceability codes were introduced by Chor, Fiat, and Naor in 1994 to trace colluding pirates in traitor tracing schemes. A $q$-ary $k$-traceability code of length $\ell$ enables nearest-neighbor identification of at least one traitor from any coalition of size at most $k$. When $q\le k$, no such code has size exceeding $q$, so the asymptotic rate is zero; when $q>k^2$, error-correcting codes of large minimum distance yield positive rate. Barg and Kabatiansky asked in 2004 whether positive-rate $q$-ary $k$-traceability codes exist for $k+1\le q\le k^2$. In 2010, Blackburn, Etzion, and Ng proved probabilistically that positive rate is achievable for $q\ge k^2-\lceil k/2\rceil+1$ ($k\ge3$), but could not treat smaller alphabets and suspected a Plotkin-type barrier forbidding positive rate below some threshold. In this paper, we resolve this problem completely for every $k\ge3$: positive-rate $q$-ary $k$-traceability codes exist if and only if $q\ge k^2-\lfloor k/2\rfloor$. Our converse applies to arbitrary codes without linearity or distance assumptions, confirming the conjectured Plotkin-type obstruction, while our achievability lowers the sufficient alphabet size by one for even $k$. Complementing this asymptotic threshold, we also determine the exact maximum size at the smallest nontrivial lengths $\ell=k+1$ ($k\ge2$) and $\ell=k+2$ ($k\ge3$) for every alphabet size $q$.
+\end{abstract}
+
+\medskip
+\noindent\textit{Keywords:} traceability code, positive-rate threshold, Plotkin bound, traitor tracing
+
+\smallskip
+\noindent\textit{AMS subject classifications:} 94B60, 94B65, 94A60
+
+\section{Introduction}
+
+Traceability codes were introduced by Chor, Fiat, and Naor \cite{CFN94} (see also \cite{CFNP00}) to protect copyrighted digital content against unauthorized redistribution in traitor tracing schemes, with applications including broadcast encryption, software distribution, and dynamic traitor tracing \cite{CFN94,CFNP00,FT99}. Each user is assigned a distinct codeword; a coalition of traitors may forge a descendant word by selecting, at each coordinate, a symbol from one of its members. A traceability code guarantees that every codeword closest to the descendant in Hamming distance belongs to the coalition.
+
+Let $F$ be a finite alphabet of size $q$ and let $\ell\ge1$. For $x,y\in F^\ell$, let $d(x,y)\triangleq |\{i\in[\ell]:x_i\ne y_i\}|$ denote their Hamming distance and $I(x,y)\triangleq \ell-d(x,y)$ their number of agreements. The minimum distance of a code $C\subseteq F^\ell$ is $d(C)\triangleq\min\{d(x,y):x,y\in C,\ x\ne y\}$. For a nonempty subset $P\subseteq C$, its descendant set is
+\[
+\operatorname{desc}(P)\triangleq\{w\in F^\ell:w_i\in\{x_i:x\in P\}\ \forall\,i\in[\ell]\}.
+\]
+A code $C\subseteq F^\ell$ is a \emph{$k$-traceability code} (or \emph{$k$-TA code}) if, for every nonempty $P\subseteq C$ with $|P|\le k$ and every $w\in\operatorname{desc}(P)$,
+\[
+\min_{x\in P}d(x,w)<\min_{y\in C\setminus P}d(y,w),
+\]
+or equivalently,
+\[
+\max_{x\in P}I(x,w)>\max_{y\in C\setminus P}I(y,w),
+\]
+with the convention $\min\emptyset=+\infty$ and $\max\emptyset=-\infty$. Let $M_{k,\ell}(q)$ denote the maximum cardinality of a $q$-ary $k$-TA code of length $\ell$, and define the asymptotic rate
+\[
+R_k(q)\triangleq\limsup_{\ell\to\infty}\frac{\log_q M_{k,\ell}(q)}{\ell}.
+\]
+
+Several lines of research have developed around $k$-TA codes. On the algorithmic side, naive nearest-neighbor tracing requires $O(|C|\ell)$ time, and faster tracing algorithms via list decoding were studied in \cite{SSW03,BK04}. On the combinatorial side, a fundamental sufficient condition from \cite{CFN94,CFNP00,SSW01} states that any $q$-ary code $C\subseteq F^\ell$ with
+\begin{equation}\label{eq:dist-criterion}
+d(C)>\left(1-\frac{1}{k^2}\right)\ell
+\end{equation}
+is a $k$-TA code; moreover, \eqref{eq:dist-criterion} is necessary for MDS codes \cite{JB07}. In the large-alphabet regime $q\ge\ell+1$, Reed--Solomon codes satisfying \eqref{eq:dist-criterion} achieve $|C|=q^{\lceil\ell/k^2\rceil}$ \cite{SSW01}, which Blackburn, Etzion, and Ng \cite{BEN10} conjectured to be optimal up to a constant factor.
+
+When the alphabet is small, however, \eqref{eq:dist-criterion} fails to yield positive-rate codes. Indeed, the classical Plotkin bound \cite{vL12} states that any $q$-ary code $C$ of length $\ell$ and minimum distance $d=d(C)$ satisfies
+\[
+|C|\le\frac{qd}{qd-(q-1)\ell}
+\qquad\text{whenever } qd>(q-1)\ell.
+\]
+For $q\le k^2$, condition \eqref{eq:dist-criterion} implies $k^2 d\ge(k^2-1)\ell+1$, whence $qd-(q-1)\ell\ge k^2 d-(k^2-1)\ell\ge1$ and thus $|C|\le qd\le q\ell$. Consequently, \eqref{eq:dist-criterion} cannot produce positive-rate $k$-TA codes whenever $q\le k^2$. On the other hand, no $q$-ary $k$-TA code with $q\le k$ can exceed size $q$ \cite[Lemma~1.6]{SSW01}, so $R_k(q)=0$ for $q\le k$. This sharp contrast led Barg and Kabatiansky \cite{BK04} to pose the central question of the field.
+
+\begin{question}[Barg and Kabatiansky \cite{BK04}]\label{q:BK}
+For integers $k\ge2$ and $k+1\le q\le k^2$, do there exist $q$-ary $k$-traceability codes with positive asymptotic rate, i.e., $R_k(q)>0$?
+\end{question}
+
+Even constructing $k$-TA codes with $q<k^2$ and $|C|>q$ was raised as an open problem by Staddon, Stinson, and Wei \cite{SSW01}. Subsequent constructions via mutually orthogonal Latin squares \cite{vTM04} and without large minimum distance \cite{LLS02} achieved $|C|>q$ for $q<k^2$, but only with vanishing rate. The breakthrough came from Kabatiansky \cite{Kab04,Kab05}, who proved probabilistically that $R_2(3)>0$, settling Question~\ref{q:BK} for $k=2$. Blackburn, Etzion, and Ng \cite[Theorem~3]{BEN10} extended this probabilistic approach to show that $R_k(q)>0$ for all $k\ge3$ and $q\ge k^2-\lceil k/2\rceil+1$. Yet their argument did not apply to smaller alphabets: they asked which remaining values of $q$ admit positive rate---highlighting $k=3$, $q=7$ as the first open case---and suspected that a Plotkin-type barrier might forbid positive rate below some threshold \cite[Question~4]{BEN10}.
+
+Our main theorem completely resolves Question~\ref{q:BK} and \cite[Question~4]{BEN10} for every $k\ge3$, pinning down the exact alphabet threshold for positive rate.
+
+\begin{theorem}[Positive-rate threshold]\label{thm:threshold}
+Let $k\ge3$ and $q\ge2$ be integers. Then
+\[
+R_k(q)>0\quad\Longleftrightarrow\quad q\ge k^2-\lfloor k/2\rfloor.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:threshold} confirms the Plotkin-type barrier suspected in \cite{BEN10} throughout $q\le k^2-\lfloor k/2\rfloor-1$, without imposing any linearity or minimum-distance assumptions on the code. For odd $k$, it shows that the threshold $q\ge k^2-(k-1)/2$ of \cite[Theorem~3]{BEN10} is exact; for even $k$, it lowers the sufficient alphabet size by one to $q=k^2-k/2$ and rules out positive rate below it. In particular, for $k=3$ we have $R_3(8)>0$ and $R_3(7)=0$, settling the benchmark case of \cite[Question~4]{BEN10}. The proof centers on a single-coordinate score whose expectation under uniform symbols changes sign precisely between $Q\triangleq k^2-\lfloor k/2\rfloor-1$ and $Q+1$: negative expectation yields $R_k(Q+1)>0$ via random coding, whereas strict positivity over all non-degenerate symbol distributions, combined with a generalized Plotkin bound \cite{ZJB20Oblivious}, yields $R_k(Q)=0$.
+
+Alongside the asymptotic threshold as $\ell\to\infty$, it is natural to ask for the exact maximum size $M_{k,\ell}(q)$ at short blocklengths. For $\ell\le k$, a simple pigeonhole argument gives $M_{k,\ell}(q)=q$ for every $q\ge1$: if $|C|>q$, then each coordinate $i\in[\ell]$ admits a symbol $w_i$ shared by at least two codewords, so a codeword $x\in C$ minimizing $d(x,w)$ is excluded from a coalition of at most $\ell\le k$ codewords generating $w$. Thus $\ell=k+1$ is the smallest blocklength at which nontrivial $k$-TA codes ($|C|>q$) exist. Owen and Ng \cite[Example~3.1]{ON15} constructed $k$-TA codes of length $k+1$ with $(k+1)(q-1)/k$ codewords whenever $q\equiv1\pmod k$. Our second theorem determines $M_{k,k+1}(q)$ for all $q\ge1$ and shows that, for $k\ge3$, adding one coordinate yields no increase.
+
+\begin{theorem}[Exact sizes at lengths $k+1$ and $k+2$]\label{thm:short}
+Let $k\ge2$ and $q\ge1$ be integers. Then
+\[
+M_{k,k+1}(q)=\max\left\{q,\left\lfloor\frac{(k+1)(q-1)}{k}\right\rfloor\right\}.
+\]
+Moreover, if $k\ge3$, then $M_{k,k+2}(q)=M_{k,k+1}(q)$.
+\end{theorem}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:threshold} proves Theorem~\ref{thm:threshold}, and Section~\ref{sec:short} proves Theorem~\ref{thm:short}.
+
+\section{Proof of Theorem~\ref{thm:threshold}}\label{sec:threshold}
+
+Fix $k\ge3$ and set $Q\triangleq k^2-\lfloor k/2\rfloor-1$. Since embedding an alphabet into a larger one preserves $k$-traceability, $R_k(q)$ is nondecreasing in $q$. It therefore suffices to prove $R_k(Q+1)>0$ and $R_k(Q)=0$.
+
+\subsection{A single-coordinate score}
+
+Let $F$ be an alphabet of size $q$. For $\mathbf{a}=(a_0,a_1,\dots,a_k)\in F^{k+1}$, define
+\[
+g(\mathbf{a})\triangleq\max_{v\in\{a_1,\dots,a_k\}}
+\left(k\mathbf{1}_{\{v=a_0\}}-\sum_{j=1}^k\mathbf{1}_{\{v=a_j\}}\right).
+\]
+Put $Z(\mathbf{a})\triangleq\sum_{j=1}^k\mathbf{1}_{\{a_j=a_0\}}$ and
+\[
+m(\mathbf{a})\triangleq\min_{v\in\{a_1,\dots,a_k\}}\sum_{j=1}^k\mathbf{1}_{\{a_j=v\}}.
+\]
+Then directly from the definition,
+\begin{equation}\label{eq:g-piecewise}
+g(\mathbf{a})=
+\begin{cases}
+k-Z(\mathbf{a}), & Z(\mathbf{a})>0,\\
+-m(\mathbf{a}), & Z(\mathbf{a})=0.
+\end{cases}
+\end{equation}
+For a probability distribution $p\in\Delta(F)$, write $\mu(p)\triangleq\mathbb{E}_{\mathbf{a}\sim p^{\otimes(k+1)}}[g(\mathbf{a})]$. Let $U_q$ denote the uniform distribution on $F$, and set $\mu_q\triangleq\mu(U_q)$.
+
+\begin{lemma}\label{lem:signs}
+For every $k\ge3$ and $Q=k^2-\lfloor k/2\rfloor-1$, one has $\mu_{Q+1}<0<\mu_Q$. Moreover, for $|F|=Q$ and every $p\in\Delta(F)$, $\mu(p)\ge0$, with equality if and only if $|\operatorname{supp}(p)|=1$.
+\end{lemma}
+
+\begin{proof}
+We first evaluate $\mu_q$ for general $q\ge2$. Put $N\triangleq q-1$, $a\triangleq 1-1/q=N/q$, and $B\triangleq k(k-1)$. Under $\mathbf{a}\sim U_q^{\otimes(k+1)}$, we have $Z\sim\operatorname{Bin}(k,1/q)$, so $\mathbb{E}[Z]=k/q$ and $\Pr(Z=0)=a^k$. Using \eqref{eq:g-piecewise} and $a^{-1}=1+1/N$,
+\begin{equation}\label{eq:mu-q}
+\begin{aligned}
+\mu_q &= \mathbb{E}\bigl[(k-Z)\mathbf{1}_{\{Z>0\}}\bigr]
+         - \mathbb{E}\bigl[m\mathbf{1}_{\{Z=0\}}\bigr]\\
+      &= k(1-a^k) - \frac{k}{q} - a^k\mathbb{E}[m\mid Z=0]\\
+      &= a^k\left\{k\!\left[\left(1+\frac{1}{N}\right)^{k-1}-1\right]
+         - 1 - \mathbb{E}[m-1\mid Z=0]\right\}.
+\end{aligned}
+\end{equation}
+
+\emph{Case $q=Q+1$.} Here $N-B=\lceil k/2\rceil-1\ge(k-2)/2$, so $N-(k-2)/2\ge B$. For $1\le j\le k-2$, the terms $t_j\triangleq k\binom{k-1}{j}N^{-j}$ satisfy $t_1=B/N$ and
+\[
+\frac{t_{j+1}}{t_j}=\frac{k-1-j}{(j+1)N}\le\frac{k-2}{2N}<1.
+\]
+Hence, bounding the finite sum by the infinite geometric series,
+\[
+k\!\left[\left(1+\frac{1}{N}\right)^{k-1}-1\right]
+=\sum_{j=1}^{k-1}t_j
+\le\frac{B}{N}\sum_{r=0}^{k-2}\left(\frac{k-2}{2N}\right)^r
+<\frac{B}{N-(k-2)/2}\le1.
+\]
+Since $m\ge1$, \eqref{eq:mu-q} yields $\mu_{Q+1}<0$.
+
+\emph{Case $q=Q$.} Here $0\le N-B=\lceil k/2\rceil-2\le(k-3)/2$, whence $N\ge B$ and $N(N-B)\le\bigl(B+(k-3)/2\bigr)(k-3)/2$. Retaining the first two terms of the binomial expansion gives
+\begin{equation}\label{eq:binom-lb}
+\begin{aligned}
+N^2\left\{k\!\left[\left(1+\frac{1}{N}\right)^{k-1}-1\right]-1\right\}
+&\ge \frac{B(k-2)}{2}-N(N-B)\\
+&\ge \frac{B}{2}-\frac{(k-3)^2}{4}
+ = \frac{k^2+4k-9}{4}.
+\end{aligned}
+\end{equation}
+Conditional on $Z=0$, the parent symbols $Y_1,\dots,Y_k$ are i.i.d.\ uniform on $F\setminus\{a_0\}$ (size $N$). On $\{m\ge2\}$, the multiplicity of $Y_1$ satisfies $1+\sum_{j=2}^k\mathbf{1}_{\{Y_j=Y_1\}}\ge m$, so by symmetry
+\[
+\mathbb{E}[m-1\mid Z=0]
+\le \mathbb{E}\!\left[\sum_{j=2}^k\mathbf{1}_{\{Y_j=Y_1,\,m\ge2\}}\right]
+= \frac{k-1}{N}\Pr(m\ge2\mid Y_1=Y_2).
+\]
+For $k=3$, $\Pr(m\ge2\mid Y_1=Y_2)=\Pr(Y_3=Y_1)=N^{-1}$. For $k\ge4$, condition on $Y_1=Y_2$ and reveal $S\triangleq\{Y_1,Y_5,\dots,Y_k\}$, which has size $|S|\le k-3$; the event $\{m\ge2\}$ requires either $Y_3=Y_4$ or $(Y_3,Y_4)\in S^2$, so
+\[
+\Pr(m\ge2\mid Y_1=Y_2)\le\frac{1}{N}+\frac{(k-3)^2}{N^2},
+\]
+which also holds for $k=3$. Since $N\ge k(k-1)$ and $(k-3)^2\le k(k-3)$ for $k\ge3$,
+\[
+N^2\mathbb{E}[m-1\mid Z=0]
+\le (k-1)\!\left(1+\frac{(k-3)^2}{N}\right)
+\le (k-1)+\frac{(k-3)^2}{k}\le 2k-4.
+\]
+Combining this with \eqref{eq:mu-q} and \eqref{eq:binom-lb} gives
+\[
+\frac{N^2\mu_Q}{a^k}\ge\frac{k^2+4k-9}{4}-(2k-4)=\frac{(k-2)^2+3}{4}>0,
+\]
+so $\mu_Q>0$.
+
+\emph{Arbitrary $p\in\Delta(F)$ at $|F|=Q$.} Let $\Pi_{k+1}$ be the set of partitions of $\{0,1,\dots,k\}$. For $\mathbf{a}\in F^{k+1}$, let $\pi(\mathbf{a})\in\Pi_{k+1}$ be the equality partition ($i,j$ lie in the same block iff $a_i=a_j$). Symmetrizing $g$ over the choice of outsider position defines a function $\bar{g}:\Pi_{k+1}\to\mathbb{R}$ via
+\[
+\bar{g}(\pi(\mathbf{a}))\triangleq\frac{1}{k+1}\sum_{r=0}^k g\bigl(a_r,(a_j)_{j\ne r}\bigr),
+\]
+so that $\mu(p)=\sum_{\pi\in\Pi_{k+1}}P_p(\pi)\bar{g}(\pi)$, where $P_p(\pi)\triangleq\Pr_{\mathbf{a}\sim p^{\otimes(k+1)}}(\pi(\mathbf{a})=\pi)$.
+
+Let $\pi=\{B_1,\dots,B_c\}\in\Pi_{k+1}$ have block sizes $s_r=|B_r|$ ($\sum_{r=1}^c s_r=k+1$), and let $s\triangleq|\{r:s_r=1\}|$ be the number of singletons. Choosing an outsider from a block $B_r$ with $s_r\ge2$ yields $g=k+1-s_r$ by \eqref{eq:g-piecewise}, while choosing a singleton yields $g=-1$ if $s\ge2$ and $g=-\min_{s_r\ge2}s_r\ge-k$ if $s=1$. Thus:
+\begin{itemize}
+\item For the one-block partition ($c=1$), $\bar{g}(\pi)=0$.
+\item For the all-distinct partition $D$ ($c=k+1$), $\bar{g}(D)=-1$.
+\item For $2\le c\le k$:
+  \begin{itemize}
+  \item if $s=0$, $(k+1)\bar{g}(\pi)=\sum_{r=1}^c s_r(k+1-s_r)>0$;
+  \item if $s=1$, $(k+1)\bar{g}(\pi)\ge \sum_{s_r\ge2}s_r\cdot 1 - k = 0$;
+  \item if $s\ge2$, every nonsingleton block satisfies $s_r\le k+1-s$, so
+    \[
+    (k+1)\bar{g}(\pi)=\sum_{s_r\ge2}s_r(k+1-s_r)-s\ge s(k+1-s)-s=s(k-s)>0.
+    \]
+  \end{itemize}
+\end{itemize}
+Hence $\bar{g}(\pi)\ge0$ for every $\pi\in\Pi_{k+1}\setminus\{D\}$.
+
+Next, we show that for every $\pi=\{B_1,\dots,B_c\}\in\Pi_{k+1}$,
+\begin{equation}\label{eq:part-ratio}
+\frac{P_p(\pi)}{P_{U_Q}(\pi)}\ge\frac{P_p(D)}{P_{U_Q}(D)}.
+\end{equation}
+Let $F^{(m)}$ denote the set of ordered $m$-tuples of distinct elements of $F$, with $|F^{(m)}|=(Q)_m$ (note $Q\ge k+1$ for $k\ge3$). Then
+\[
+\frac{P_p(\pi)}{P_{U_Q}(\pi)}
+=\frac{Q^{k+1}}{(Q)_c}\sum_{(x_1,\dots,x_c)\in F^{(c)}}\prod_{r=1}^c p(x_r)^{s_r}
+=Q^{k+1}\,\mathbb{E}\!\left[\prod_{r=1}^c p(X_r)^{s_r}\right],
+\]
+where $(X_1,\dots,X_c)\sim\operatorname{Unif}(F^{(c)})$. Draw $\mathbf{W}=(W_0,\dots,W_k)\sim\operatorname{Unif}(F^{(k+1)})$, and independently pick $I_r\sim\operatorname{Unif}(B_r)$ for each $r\in[c]$. Then $(W_{I_1},\dots,W_{I_c})\sim\operatorname{Unif}(F^{(c)})$, and by independence of $I_1,\dots,I_c$ and the AM--GM inequality,
+\[
+\mathbb{E}\!\left[\prod_{r=1}^c p(W_{I_r})^{s_r}\,\middle|\,\mathbf{W}\right]
+=\prod_{r=1}^c\left(\frac{1}{s_r}\sum_{i\in B_r}p(W_i)^{s_r}\right)
+\ge\prod_{r=1}^c\prod_{i\in B_r}p(W_i)
+=\prod_{i=0}^k p(W_i).
+\]
+Taking expectations over $\mathbf{W}$ and multiplying by $Q^{k+1}$ gives \eqref{eq:part-ratio}.
+
+Finally, consider $|\operatorname{supp}(p)|$:
+\begin{itemize}
+\item If $|\operatorname{supp}(p)|=1$, then $\pi(\mathbf{a})$ is a.s.\ the one-block partition, so $\mu(p)=0$.
+\item If $2\le|\operatorname{supp}(p)|\le k$, then $P_p(D)=0$, so every partition with $P_p(\pi)>0$ satisfies $\bar{g}(\pi)\ge0$; a two-block partition $\pi^*$ of sizes $2$ and $k-1$ has $P_p(\pi^*)>0$ and $\bar{g}(\pi^*)=4(k-1)/(k+1)>0$, giving $\mu(p)>0$.
+\item If $|\operatorname{supp}(p)|\ge k+1$, then $P_p(D)>0$, and \eqref{eq:part-ratio} together with $\bar{g}(\pi)\ge0$ ($\pi\ne D$) yields
+  \[
+  \mu(p)\ge\frac{P_p(D)}{P_{U_Q}(D)}\sum_{\pi\in\Pi_{k+1}}P_{U_Q}(\pi)\bar{g}(\pi)=\frac{P_p(D)}{P_{U_Q}(D)}\mu_Q>0.\qedhere
+  \]
+\end{itemize}
+\end{proof}
+
+\subsection{Achievability: $R_k(Q+1)>0$}
+
+For $(x,y^{(1)},\dots,y^{(k)})\in(F^\ell)^{k+1}$, define the total score
+\[
+G(x;y^{(1)},\dots,y^{(k)})\triangleq\sum_{i=1}^\ell g\bigl(x_i,y^{(1)}_i,\dots,y^{(k)}_i\bigr).
+\]
+For any $w\in\operatorname{desc}(\{y^{(1)},\dots,y^{(k)}\})$, every coordinate $i\in[\ell]$ satisfies $w_i\in\{y^{(1)}_i,\dots,y^{(k)}_i\}$, and hence
+\[
+k\mathbf{1}_{\{w_i=x_i\}}-\sum_{j=1}^k\mathbf{1}_{\{w_i=y^{(j)}_i\}}
+\le g\bigl(x_i,y^{(1)}_i,\dots,y^{(k)}_i\bigr).
+\]
+Summing over $i\in[\ell]$ and using $\mathbf{1}_{\{w_i=x_i\}}-\mathbf{1}_{\{w_i=y^{(j)}_i\}}=\mathbf{1}_{\{w_i\ne y^{(j)}_i\}}-\mathbf{1}_{\{w_i\ne x_i\}}$ gives
+\begin{equation}\label{eq:score-dist}
+\sum_{j=1}^k\bigl(d(y^{(j)},w)-d(x,w)\bigr)\le G(x;y^{(1)},\dots,y^{(k)}).
+\end{equation}
+
+Take $q=Q+1$. Since $g$ is bounded and $\mu_{Q+1}<0$ by Lemma~\ref{lem:signs}, the moment generating function $\psi(\theta)\triangleq\mathbb{E}_{U_q}[e^{\theta g}]$ satisfies $\psi(0)=1$ and $\psi'(0)=\mu_{Q+1}<0$, so there exists $\theta>0$ with $\rho\triangleq\psi(\theta)<1$.
+
+Fix $0<R<\min\!\left\{(-\log_q\rho)/(k+1),\,1/2\right\}$ and set $M\triangleq\lfloor q^{R\ell}\rfloor$. Draw $X^{(1)},\dots,X^{(M)}$ independently and uniformly from $F^\ell$. For any $(k+1)$-tuple of distinct indices $\mathbf{i}=(i_0,i_1,\dots,i_k)\in[M]^{(k+1)}$, put $G_{\mathbf{i}}\triangleq G(X^{(i_0)};X^{(i_1)},\dots,X^{(i_k)})$. By Markov's inequality and coordinate independence,
+\[
+\Pr(G_{\mathbf{i}}\ge0)\le\mathbb{E}\bigl[e^{\theta G_{\mathbf{i}}}\bigr]=\rho^\ell.
+\]
+By a union bound, the probability that either two sampled words coincide or some distinct $(k+1)$-tuple has nonnegative total score is at most
+\[
+M^{k+1}\rho^\ell+\binom{M}{2}q^{-\ell}=o(1)\qquad(\ell\to\infty).
+\]
+Hence, for all sufficiently large $\ell$ (with $M\ge k+1$), there exists a code $C\subseteq F^\ell$ of size $M$ such that $G(x;y^{(1)},\dots,y^{(k)})<0$ for every $(k+1)$-tuple of distinct codewords in $C$.
+
+We claim that $C$ is a $k$-TA code. Otherwise, there exist a nonempty $P\subseteq C$ with $|P|\le k$ and $w\in\operatorname{desc}(P)$ such that $\min_{z\in C\setminus P}d(z,w)\le\min_{y\in P}d(y,w)$. Pick $x\in\arg\min_{z\in C\setminus P}d(z,w)$; then $d(x,w)\le d(z,w)$ for every $z\in C$. Since $|C|\ge k+1$, we may extend $P$ to a $k$-subset $P'=\{y^{(1)},\dots,y^{(k)}\}\subseteq C\setminus\{x\}$. Then $w\in\operatorname{desc}(P')$ and $d(y^{(j)},w)-d(x,w)\ge0$ for all $j\in[k]$, so \eqref{eq:score-dist} yields $G(x;y^{(1)},\dots,y^{(k)})\ge0$, a contradiction. Thus $R_k(Q+1)\ge R>0$.
+
+\subsection{Converse: $R_k(Q)=0$}
+
+Suppose toward a contradiction that $R_k(Q)>0$. Then there exist $R>0$ and a sequence of $Q$-ary $k$-TA codes $C_n\subseteq F^{\ell_n}$ with $\ell_n\to\infty$ and $|C_n|\ge Q^{R\ell_n}$. For $\delta\in(0,1-1/Q)$, a Hamming ball $B(x,r_n)$ of radius $r_n\triangleq\lceil\delta\ell_n\rceil-1$ satisfies $|B(x,r_n)|\le Q^{(h_Q(\delta)+o(1))\ell_n}$, where $h_Q(\delta)\triangleq\delta\log_Q(Q-1)-\delta\log_Q\delta-(1-\delta)\log_Q(1-\delta)\to0$ as $\delta\downarrow0$. Fix $\delta>0$ with $h_Q(\delta)<R/2$. Greedily extracting a maximal subset $C'_n\subseteq C_n$ with $d(C'_n)\ge\delta\ell_n$ yields $|C'_n|\ge |C_n|/|B(x,r_n)|\ge Q^{(R/2-o(1))\ell_n}$. Retaining the largest composition class $C''_n\subseteq C'_n$ loses at most a factor $\binom{\ell_n+Q-1}{Q-1}\le(\ell_n+1)^Q$, so $C''_n$ is a constant-composition $k$-TA code with $d(C''_n)\ge\delta\ell_n$ and $|C''_n|\to\infty$.
+
+For $\mathbf{u}=(x,y^{(1)},\dots,y^{(k)})\in(F^{\ell_n})^{k+1}$, let $T_{\mathbf{u}}\in\Delta(F^{k+1})$ be its joint empirical distribution:
+\[
+T_{\mathbf{u}}(\mathbf{a})\triangleq\frac{1}{\ell_n}\bigl|\{i\in[\ell_n]:(x_i,y^{(1)}_i,\dots,y^{(k)}_i)=\mathbf{a}\}\bigr|.
+\]
+Let $\mathcal{M}_{k+1}(F)\triangleq\operatorname{conv}\{p^{\otimes(k+1)}:p\in\Delta(F)\}$, which is compact. Passing to a subsequence along which the code compositions converge and applying the generalized Plotkin bound \cite[Theorem~16]{ZJB20Oblivious} with vanishing approximation error, we obtain along a further subsequence a tuple $\mathbf{u}_n=(x,y^{(1)},\dots,y^{(k)})$ of $k+1$ distinct codewords in $C''_n$ whose joint types $T_n\triangleq T_{\mathbf{u}_n}$ converge to a mixture
+\[
+T=\sum_{s=1}^m\lambda_s p_s^{\otimes(k+1)}\in\mathcal{M}_{k+1}(F)
+\qquad\Bigl(\lambda_s>0,\ \sum_{s=1}^m\lambda_s=1\Bigr).
+\]
+Since $d(x,y^{(1)})\ge\delta\ell_n$, taking $n\to\infty$ gives
+\[
+\sum_{s=1}^m\lambda_s\Pr_{(a_0,a_1)\sim p_s^{\otimes2}}(a_0\ne a_1)
+=T(a_0\ne a_1)
+=\lim_{n\to\infty}\frac{d(x,y^{(1)})}{\ell_n}\ge\delta>0.
+\]
+Hence $|\operatorname{supp}(p_{s_0})|\ge2$ for some $s_0$. By Lemma~\ref{lem:signs}, $\mu(p_s)\ge0$ for all $s$ and $\mu(p_{s_0})>0$, so
+\[
+\eta\triangleq\mathbb{E}_T[g]=\sum_{s=1}^m\lambda_s\mu(p_s)>0.
+\]
+
+For each $n$ and the chosen tuple $\mathbf{u}_n=(x,y^{(1)},\dots,y^{(k)})$, construct a random descendant $W=(W_1,\dots,W_{\ell_n})\in\operatorname{desc}(\{y^{(1)},\dots,y^{(k)}\})$ by drawing each $W_i$ independently and uniformly from
+\[
+\mathcal{V}(\mathbf{a}_i)\triangleq\arg\max_{v\in\{y^{(1)}_i,\dots,y^{(k)}_i\}}
+\left(k\mathbf{1}_{\{v=x_i\}}-\sum_{j=1}^k\mathbf{1}_{\{v=y^{(j)}_i\}}\right),
+\]
+where $\mathbf{a}_i\triangleq(x_i,y^{(1)}_i,\dots,y^{(k)}_i)$. For $\mathbf{a}\in F^{k+1}$ and $j\in[k]$, define
+\[
+\phi_j(\mathbf{a})\triangleq\mathbb{E}_{V\sim\operatorname{Unif}(\mathcal{V}(\mathbf{a}))}
+\bigl[\mathbf{1}_{\{V\ne a_j\}}-\mathbf{1}_{\{V\ne a_0\}}\bigr].
+\]
+By construction, $\sum_{j=1}^k\phi_j(\mathbf{a})=g(\mathbf{a})$, and both $\mathcal{V}(\mathbf{a})$ and $T$ are invariant under permutations of $(a_1,\dots,a_k)$. Hence $\mathbb{E}_T[\phi_j]$ is independent of $j$, so for every $j\in[k]$,
+\[
+\lim_{n\to\infty}\frac{1}{\ell_n}\mathbb{E}\bigl[d(y^{(j)},W)-d(x,W)\bigr]
+=\lim_{n\to\infty}\mathbb{E}_{T_n}[\phi_j]
+=\mathbb{E}_T[\phi_j]=\frac{\eta}{k}>0.
+\]
+Write $D_j\triangleq d(y^{(j)},W)-d(x,W)=\sum_{i=1}^{\ell_n}(\mathbf{1}_{\{W_i\ne y^{(j)}_i\}}-\mathbf{1}_{\{W_i\ne x_i\}})$. Each summand lies in $[-1,1]$ and is independent across $i$, so $\operatorname{Var}(D_j)\le\ell_n$. For all sufficiently large $n$, $\mathbb{E}[D_j]\ge\eta\ell_n/(2k)$ for every $j\in[k]$. By Chebyshev's inequality and a union bound,
+\[
+\Pr(\exists\,j\in[k]:D_j\le0)
+\le\sum_{j=1}^k\frac{\operatorname{Var}(D_j)}{(\mathbb{E}[D_j])^2}
+\le\frac{4k^3}{\eta^2\ell_n}\xrightarrow[n\to\infty]{}0.
+\]
+Thus, for sufficiently large $n$, there exists $w\in\operatorname{desc}(\{y^{(1)},\dots,y^{(k)}\})$ satisfying $d(x,w)<d(y^{(j)},w)$ for all $j\in[k]$, contradicting that $C''_n$ is a $k$-TA code. Hence $R_k(Q)=0$.
+
+\section{Proof of Theorem~\ref{thm:short}}\label{sec:short}
+
+Let $C\subseteq F^\ell$ be a $q$-ary $k$-TA code. For each $i\in[\ell]$ and $x\in C$, define the set of repeated symbols at coordinate $i$ and the set of shared coordinates of $x$ by
+\[
+S_i \triangleq \{a\in F:|\{u\in C:u_i=a\}|\ge2\},
+\qquad
+J(x) \triangleq \{i\in[\ell]:x_i\in S_i\}.
+\]
+Note that if $|C|>q$, then $S_i\ne\emptyset$ for every $i\in[\ell]$ by the pigeonhole principle, and for any $a\in S_i$ and $z\in C$ there exists $u\in C\setminus\{z\}$ with $u_i=a$.
+
+\begin{lemma}\label{lem:shared}
+Let $\ell=k+d$ with $1\le d<k$. If $C\subseteq F^\ell$ is a $q$-ary $k$-TA code with $|C|>q$, then $|J(x)|\le d$ for every $x\in C$.
+\end{lemma}
+
+\begin{proof}
+Suppose toward a contradiction that $|J(x_0)|\ge r\triangleq d+1$ for some $x_0\in C$. Choose $I_0\subseteq J(x_0)$ with $|I_0|=r$, and define $w\in F^\ell$ by $w_i=(x_0)_i$ for $i\in I_0$ and an arbitrary choice $w_i\in S_i$ for $i\in[\ell]\setminus I_0$. Then $w_i\in S_i$ for all $i\in[\ell]$ and $I(x_0,w)\ge r$.
+
+Let $x\in\arg\max_{u\in C}I(u,w)$, so $I(x,w)\ge r$, and pick an $r$-subset $I\subseteq\{i\in[\ell]:x_i=w_i\}$. Fix $i_0\in I$; since $w_{i_0}\in S_{i_0}$, there exists $y\in C\setminus\{x\}$ with $y_{i_0}=w_{i_0}$. We construct $w'\in F^\ell$ as follows:
+\begin{itemize}
+\item If $I(y,w)\ge r$, set $w'\triangleq w$.
+\item If $I(y,w)<r$, put $A\triangleq\{i\in[\ell]\setminus I:y_i\ne w_i\}$. Since $y_{i_0}=w_{i_0}$ with $i_0\in I$ and $\ell-r=k-1$, we have
+  \[
+  |A|=(\ell-r)-|\{i\in[\ell]\setminus I:y_i=w_i\}|\ge k-I(y,w)\ge r-I(y,w),
+  \]
+  using $r=d+1\le k$. Choose $B\subseteq A$ of size $|B|=r-I(y,w)$, and define $w'_i=y_i$ for $i\in B$ and $w'_i=w_i$ for $i\in[\ell]\setminus B$.
+\end{itemize}
+In both cases, $I(x,w')\ge I(y,w')\ge r=d+1$, whence $d(y,w')=\ell-I(y,w')\le k-1$; moreover, $w'_i=w_i\in S_i$ for every $i\in D\triangleq\{i\in[\ell]:y_i\ne w'_i\}$.
+
+Choose $z\in\arg\max_{u\in C\setminus\{y\}}I(u,w')$. Since $x\in C\setminus\{y\}$ and $I(x,w')\ge I(y,w')$, we have $I(z,w')=\max_{u\in C}I(u,w')$. For each $i\in D$, since $w'_i\in S_i$, pick $u^{(i)}\in C\setminus\{z\}$ with $u^{(i)}_i=w'_i$. Then $P\triangleq\{y\}\cup\{u^{(i)}:i\in D\}\subseteq C\setminus\{z\}$ satisfies $w'\in\operatorname{desc}(P)$ and $|P|\le 1+d(y,w')\le k$, contradicting $k$-traceability.
+\end{proof}
+
+\begin{lemma}\label{lem:common}
+Let $k\ge3$ and $\ell=k+2$. If $C\subseteq F^\ell$ is a $q$-ary $k$-TA code with $|C|>q$, then there exists $i^*\in[\ell]$ such that $i^*\in J(x)$ for every $x\in C$ with $|J(x)|=2$.
+\end{lemma}
+
+\begin{proof}
+We first claim that $J(x)\cap J(y)\ne\emptyset$ for all $x,y\in C$ with $|J(x)|=2$. Suppose otherwise; then $x\ne y$, and $|J(y)|\le2$ by Lemma~\ref{lem:shared}. Since $\ell=k+2\ge5$, we may relabel $[\ell]$ so that $J(x)=\{1,2\}$ and $J(y)\subseteq\{3,4\}$. Define $w\in F^\ell$ by
+\[
+w_1=x_1,\quad w_2=x_2,\quad w_3=y_3,\quad w_4=y_4,
+\]
+and choose $w_i\in S_i$ for $i\in\{5,\dots,\ell\}$. Because $x_i\ne y_i$ for $i\in[4]$ (else $i\in J(x)\cap J(y)$) and $x_i,y_i\notin S_i$ for $i\ge5$, we have $I(x,w)=I(y,w)=2$.
+
+For any $v\in C\setminus\{x,y\}$ and each $i\in\{5,\dots,\ell\}$, pick $u^{(i)}\in C\setminus\{v\}$ with $u^{(i)}_i=w_i$. Then $P_v\triangleq\{x,y\}\cup\{u^{(i)}:5\le i\le\ell\}\subseteq C\setminus\{v\}$ satisfies $w\in\operatorname{desc}(P_v)$ and $|P_v|\le2+(\ell-4)=k$. By $k$-traceability, $I(v,w)<\max_{u\in C}I(u,w)$ for every $v\in C\setminus\{x,y\}$. Consequently, $\max_{u\in C}I(u,w)=2$ and $I(v,w)\le1$ for all $v\in C\setminus\{x,y\}$.
+
+Since $1\in J(x)$, pick $z\in C\setminus\{x\}$ with $z_1=x_1$; then $z\ne y$ as $1\notin J(y)$. Form $w'\in F^\ell$ from $w$ by setting $w'_5=z_5$ and $w'_i=w_i$ for $i\ne5$. Because $5\notin J(x)\cup J(y)$, neither $x$ nor $y$ agrees with $z$ or $w$ at coordinate $5$, so $I(x,w')=I(y,w')=2$. For every $v\in C\setminus\{x,y\}$, altering one coordinate yields $I(v,w')\le I(v,w)+1\le2$. Thus $I(x,w')=\max_{u\in C}I(u,w')$. On the other hand, choosing $u^{(2)}\in C\setminus\{x\}$ with $u^{(2)}_2=x_2$ (as $2\in J(x)$) and $u^{(i)}\in C\setminus\{x\}$ with $u^{(i)}_i=w_i$ for $6\le i\le\ell$, the coalition
+\[
+P'\triangleq\{y,z,u^{(2)}\}\cup\{u^{(i)}:6\le i\le\ell\}\subseteq C\setminus\{x\}
+\]
+satisfies $w'\in\operatorname{desc}(P')$ and $|P'|\le3+(\ell-5)=k$, contradicting $k$-traceability. This proves the claim.
+
+Now set $\mathcal{F}\triangleq\{J(x):x\in C,\ |J(x)|=2\}$. If $|\mathcal{F}|\le1$, the lemma is immediate. Otherwise, by the claim, we may relabel $[\ell]$ so that $\{1,2\},\{1,3\}\in\mathcal{F}$. Since $|C|>q$, we have $S_4\ne\emptyset$, so $4\in J(u)$ for some $u\in C$. By Lemma~\ref{lem:shared}, $|J(u)|\le2$, and by the claim, $J(u)$ intersects both $\{1,2\}$ and $\{1,3\}$, forcing $J(u)=\{1,4\}$. Every $A\in\mathcal{F}$ has size $2$ and intersects $\{1,2\}$, $\{1,3\}$, and $\{1,4\}$, so $1\in A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:short}]
+\emph{Upper bound.} Let $C\subseteq F^\ell$ be a $q$-ary $k$-TA code with $|C|>q$. Define a $(k+1)$-subset $I\subseteq[\ell]$ by setting $I\triangleq[\ell]$ if $\ell=k+1$, and $I\triangleq[\ell]\setminus\{i^*\}$ if $\ell=k+2$ ($k\ge3$), where $i^*$ is given by Lemma~\ref{lem:common}. In either case, Lemma~\ref{lem:shared} (and Lemma~\ref{lem:common} when $\ell=k+2$) implies $|J(x)\cap I|\le1$, hence $|I\setminus J(x)|\ge k$, for every $x\in C$. On the other hand, at each $i\in I$ we have $|S_i|\ge1$ (as $|C|>q$), so $|\{x\in C:i\notin J(x)\}|\le|F\setminus S_i|\le q-1$. Double-counting pairs $(x,i)\in C\times I$ with $i\notin J(x)$ yields
+\[
+k|C|\le\sum_{x\in C}|I\setminus J(x)|=\sum_{i\in I}|\{x\in C:i\notin J(x)\}|\le(k+1)(q-1),
+\]
+whence $|C|\le\lfloor(k+1)(q-1)/k\rfloor$. Thus $M_{k,\ell}(q)\le\max\{q,\lfloor(k+1)(q-1)/k\rfloor\}$.
+
+\emph{Lower bound.} The $q$ constant words form a $q$-ary $k$-TA code of any length $\ell\ge1$, so $M_{k,\ell}(q)\ge q$. Put $m\triangleq\lfloor(k+1)(q-1)/k\rfloor$ and assume $m>q$. Partition $[m]=G_1\sqcup\dots\sqcup G_{k+1}$ as evenly as possible, so $|G_i|\ge\lfloor m/(k+1)\rfloor$ for all $i\in[k+1]$. Following \cite[Example~3.1]{ON15}, construct $C\subseteq F^{k+1}$ of size $m$ by assigning, at each coordinate $i\in[k+1]$, a single common symbol to all $x\in G_i$ and pairwise distinct remaining symbols to all $x\in[m]\setminus G_i$. The number of symbols used at coordinate $i$ is at most
+\[
+1+m-\left\lfloor\frac{m}{k+1}\right\rfloor
+=1+\left\lceil\frac{km}{k+1}\right\rceil\le q,
+\]
+since $km/(k+1)\le q-1$. For every $x\in G_{i_0}$, we have $J(x)\subseteq\{i_0\}$. Given any nonempty $P\subseteq C$ with $|P|\le k$, any $w\in\operatorname{desc}(P)$, and any $x\in C\setminus P$, it follows that $I(x,w)\le1$, whereas $\sum_{y\in P}I(y,w)\ge k+1$ implies $\max_{y\in P}I(y,w)\ge\lceil(k+1)/k\rceil=2$. Hence $C$ is a $k$-TA code, proving the lower bound at length $k+1$. Appending a fixed symbol to every codeword preserves $k$-traceability, giving $M_{k,k+2}(q)\ge M_{k,k+1}(q)$.
+\end{proof}
+
+\bibliographystyle{plain}
+\bibliography{biblio}
+\end{document}
